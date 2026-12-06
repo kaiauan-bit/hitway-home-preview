@@ -180,7 +180,7 @@ const selectModel = index => {
     return item;
   }));
   const image = panel.querySelector('.bike-photo');
-  image.src = './assets/bike-' + model.slug + '.png';
+  image.src = './assets/bike-' + model.slug + '-hd.webp';
   image.alt = 'HITWAY ' + model.model + ' e-bike';
   panel.querySelector('.price').textContent = model.price;
   const link = panel.querySelector('.model-cta');
