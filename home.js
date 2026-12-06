@@ -13,9 +13,12 @@ heroTrack.addEventListener('scroll', () => {
   dots.forEach((dot, index) => dot.setAttribute('aria-current', String(index === active)));
 }, {passive: true});
 
-// Hero autoplay: 6 s per slide, one full cycle, then stop on slide 1.
+// Hero: manual on touch / small screens (Baymard: avoid autorotating carousels on mobile).
+// Desktop with a mouse: 6 s per slide, pauses on hover, one cycle, stops after any manual action.
 const hero = document.querySelector('.hero');
 const pauseButton = document.querySelector('.hero-pause');
+const heroArrows = [...document.querySelectorAll('.hero-arrow')];
+const desktopAutoplay = window.matchMedia('(min-width: 768px) and (hover: hover) and (pointer: fine)');
 const SLIDE_MS = 6000;
 let slide = 0;
 let shown = 1;
@@ -27,6 +30,15 @@ let holding = false;
 let stopped = false;
 let running = false;
 let autoScrolling = false;
+
+const currentIndex = () => Math.round(heroTrack.scrollLeft / heroTrack.clientWidth);
+const updateHeroArrows = () => {
+  const i = currentIndex();
+  heroArrows[0].disabled = i <= 0;
+  heroArrows[1].disabled = i >= dots.length - 1;
+};
+heroTrack.addEventListener('scroll', updateHeroArrows, {passive: true});
+updateHeroArrows();
 
 const markDots = () => {
   dots.forEach((dot, i) => {
@@ -46,6 +58,11 @@ const stopAutoplay = () => {
   hero.classList.remove('is-paused');
   dots.forEach(dot => dot.classList.remove('is-active', 'is-done'));
 };
+heroArrows.forEach(arrow => arrow.addEventListener('click', () => {
+  stopAutoplay();
+  const target = Math.min(dots.length - 1, Math.max(0, currentIndex() + Number(arrow.dataset.dir)));
+  heroTrack.scrollTo({left: target * heroTrack.clientWidth, behavior: scrollBehavior()});
+}));
 const schedule = ms => {
   clearTimeout(timer);
   startedAt = performance.now();
@@ -79,9 +96,10 @@ const resume = () => {
   schedule(remaining);
 };
 
-if (reduceMotion.matches) {
+if (reduceMotion.matches || !desktopAutoplay.matches) {
   stopAutoplay();
 } else {
+  pauseButton.hidden = false;
   markDots();
   schedule(SLIDE_MS);
   pauseButton.addEventListener('click', () => {
@@ -97,15 +115,14 @@ if (reduceMotion.matches) {
       pauseButton.setAttribute('aria-label', 'Play slideshow');
     }
   });
-  const release = () => { if (holding) { holding = false; resume(); } };
-  heroTrack.addEventListener('pointerdown', () => { holding = true; freeze(); });
-  window.addEventListener('pointerup', release);
-  window.addEventListener('pointercancel', release);
-  // A manual swipe or dot tap hands control to the user: stop autoplay.
+  hero.addEventListener('mouseenter', () => { holding = true; freeze(); });
+  hero.addEventListener('mouseleave', () => { holding = false; resume(); });
+  hero.addEventListener('focusin', () => { holding = true; freeze(); });
+  hero.addEventListener('focusout', e => { if (!hero.contains(e.relatedTarget)) { holding = false; resume(); } });
+  // A manual scroll or dot tap hands control to the user: stop autoplay.
   heroTrack.addEventListener('scroll', () => {
     if (autoScrolling || stopped) return;
-    const active = Math.round(heroTrack.scrollLeft / heroTrack.clientWidth);
-    if (active !== slide) stopAutoplay();
+    if (currentIndex() !== slide) stopAutoplay();
   }, {passive: true});
   dots.forEach(dot => dot.addEventListener('click', stopAutoplay));
   document.addEventListener('visibilitychange', () => document.hidden ? freeze() : resume());

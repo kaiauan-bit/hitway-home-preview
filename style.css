@@ -51,6 +51,9 @@ h2 { font-size: 20px; line-height: 25px; font-weight: 600; }
 .hero-pause span { width: 8px; height: 10px; border-inline: 2px solid white; }
 .hero-pause[aria-pressed=true] span { width: 0; height: 0; border: 0; border-left: 8px solid white; border-block: 5px solid transparent; }
 .hero.is-static .hero-pause { display: none; }
+.hero-arrow { width: 44px; height: 44px; display: grid; place-items: center; border: 0; background: transparent; padding: 0; color: white; }
+.hero-arrow span { width: 32px; height: 32px; display: grid; place-items: center; border-radius: 50%; background: rgb(0 0 0 / .32); font-size: 15px; line-height: 1; }
+.hero-arrow:disabled { opacity: .35; cursor: default; }
 .service { display: flex; align-items: center; gap: 34px; min-height: 44px; padding-inline: var(--gutter); background: var(--ink); color: white; font-size: 12px; font-weight: 500; white-space: nowrap; }
 .service li { display: flex; align-items: center; gap: 7px; }
 .service li::before { content: "✓"; font-weight: 600; }
