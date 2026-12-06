@@ -119,17 +119,19 @@ h2 { font-size: 20px; line-height: 25px; font-weight: 600; }
 .club-column { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .club-column > img, .club-video { width: 150px; border-radius: 8px; overflow: hidden; }
 .club-column > img { object-fit: cover; }
-.club-left { padding-top: 56px; }
-.club-right { padding-top: 24px; }
+/* Symmetric stagger: left and right columns start and end together; the middle column sits 80 px lower. */
+.club-grid { align-items: start; }
+.club-middle { padding-top: 80px; }
 .club-left > img:nth-child(1) { height: 220px; }
 .club-left > img:nth-child(2) { height: 240px; }
+.club-left > img:nth-child(3) { height: 200px; }
+.club-right .club-video { height: 230px; }
+.club-right > img:nth-child(2) { height: 220px; }
+.club-right > img:nth-child(3) { height: 210px; }
 .club-middle > img:first-child { height: 170px; }
 .club-middle h2 { font-size: 20px; line-height: 26px; font-weight: 600; text-align: center; width: 150px; margin: 20px 0; }
 .club-middle .club-video { height: 220px; }
-.club-middle > img:last-child { height: 180px; }
-.club-right .club-video { height: 230px; }
-.club-right > img:nth-child(2) { height: 200px; }
-.club-right > img:nth-child(3) { height: 190px; }
+.club-middle > img:last-child { height: 170px; }
 .club-video { position: relative; margin: 0; background: #ddd; }
 .club-video video { width: 100%; height: 100%; object-fit: cover; display: block; }
 .video-toggle { position: absolute; right: 8px; bottom: 8px; width: 32px; height: 32px; border: 0; border-radius: 50%; background: rgb(0 0 0 / .55); display: grid; place-items: center; padding: 0; }
