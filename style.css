@@ -54,8 +54,8 @@ h2 { font-size: 20px; line-height: 25px; font-weight: 600; }
 .service { display: flex; align-items: center; gap: 34px; min-height: 44px; padding-inline: var(--gutter); background: var(--ink); color: white; font-size: 12px; font-weight: 500; white-space: nowrap; }
 .service li { display: flex; align-items: center; gap: 7px; }
 .service li::before { content: "✓"; font-weight: 600; }
-.rides { padding-block: 30px 12px; }
-.rides h2 { margin: 0 var(--gutter) 21px; }
+.rides { padding-block: 56px 12px; }
+.rides h2 { margin: 0 var(--gutter) 24px; }
 .ride-track, .review-track { display: flex; gap: 14px; padding-inline: var(--gutter); scroll-padding-inline: var(--gutter); scroll-snap-type: x mandatory; }
 .ride-card { flex: 0 0 min(300px, 82%); min-height: 400px; border-radius: 12px; scroll-snap-align: start; }
 .ride-card span { position: absolute; left: 16px; bottom: 18px; display: grid; gap: 6px; }
@@ -76,7 +76,7 @@ h2 { font-size: 20px; line-height: 25px; font-weight: 600; }
 .price { font-size: 16px; font-weight: 600; line-height: 22px; margin: 4px 0 11px; }
 .quiz { min-height: 197px; padding: 88px var(--gutter) 25px; }
 .quiz h2 { margin-bottom: 15px; }
-.reviews { min-height: 485px; padding-block: 25px 28px; }
+.reviews { min-height: 485px; padding-block: 56px 28px; }
 .rating { display: grid; justify-items: start; gap: 8px; padding-inline: var(--gutter); margin-bottom: 15px; }
 .rating strong { font-size: 28px; line-height: 32px; font-weight: 600; }
 .rating span { color: #6b6b6b; }
