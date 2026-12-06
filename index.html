@@ -50,10 +50,13 @@
           <div class="hero-copy"><h2>Fat tyres. Small fold.</h2><a class="pill light" href="https://hitway.eu/products/bk6s-pro-folding-electric-bike">Shop BK6S Pro</a></div>
         </article>
       </div>
-      <div class="hero-dots" aria-label="Choose a slide">
-        <button type="button" aria-label="Show BK5SL" aria-current="true"></button>
-        <button type="button" aria-label="Show BK15 4.0" aria-current="false"></button>
-        <button type="button" aria-label="Show BK6S Pro" aria-current="false"></button>
+      <div class="hero-controls">
+        <div class="hero-dots" aria-label="Choose a slide">
+          <button type="button" aria-label="Show BK5SL" aria-current="true"></button>
+          <button type="button" aria-label="Show BK15 4.0" aria-current="false"></button>
+          <button type="button" aria-label="Show BK6S Pro" aria-current="false"></button>
+        </div>
+        <button class="hero-pause" type="button" aria-label="Pause slideshow" aria-pressed="false"><span aria-hidden="true"></span></button>
       </div>
     </section>
     <ul class="service track" tabindex="0" aria-label="Delivery and service benefits">
@@ -125,11 +128,14 @@
       <p class="lab-name">HITWAY Lab</p>
       <h2 id="lab-heading">Built to be tested.</h2>
       <p class="lab-description">Every HITWAY is tested for frame strength, brakes, battery safety and water resistance.</p>
-      <div class="lab-photos">
-        <img class="lab-main" src="./assets/lab-frame.jpg" alt="Frame fatigue test placeholder" loading="lazy">
-        <img src="./assets/lab-brakes.jpg" alt="Brake performance test placeholder" loading="lazy">
-        <img src="./assets/lab-battery.jpg" alt="Battery safety test placeholder" loading="lazy">
-        <img src="./assets/lab-rain.jpg" alt="Water resistance test placeholder" loading="lazy">
+      <figure class="lab-main">
+        <img src="./assets/lab-frame.jpg" alt="A HITWAY frame clamped in a fatigue testing machine" loading="lazy" width="780" height="518">
+        <figcaption>Frame fatigue</figcaption>
+      </figure>
+      <div class="lab-track track" tabindex="0" aria-label="More HITWAY Lab tests">
+        <figure><img src="./assets/lab-brakes.jpg" alt="A brake lever on a brake test rig" loading="lazy" width="780" height="518"><figcaption>Brakes</figcaption></figure>
+        <figure><img src="./assets/lab-battery.jpg" alt="A flame test on battery casing material" loading="lazy" width="780" height="518"><figcaption>Battery safety</figcaption></figure>
+        <figure><img src="./assets/lab-rain.jpg" alt="A HITWAY battery and frame covered in water drops" loading="lazy" width="780" height="530"><figcaption>Water resistance</figcaption></figure>
       </div>
       <div class="lab-meta"><span class="cert">TÜV · EN 15194</span><a class="text-link" href="https://hitway.eu/pages/hitway-lab">Explore our lab →</a></div>
     </section>
@@ -145,21 +151,30 @@
       <p class="number" aria-hidden="true">300,000+</p><p aria-hidden="true">riders across Europe</p>
     </section>
     <section class="club" id="club" aria-labelledby="club-heading">
-      <div class="club-column club-left">
-        <img src="./assets/club-city.jpg" alt="HITWAY city ride" loading="lazy">
-        <img src="./assets/club-garden.jpg" alt="Rider with a scooter on a garden path" loading="lazy">
-        <img src="./assets/club-lakeside.jpg" alt="Riders on a lakeshore" loading="lazy">
-      </div>
-      <div class="club-column club-middle">
-        <img src="./assets/club-alpine.jpg" alt="Riding beside an alpine lake" loading="lazy">
-        <h2 id="club-heading">HITWAY Riders Club</h2>
-        <button class="club-cover" data-open="club-preview" aria-label="Open Pines ride preview" type="button"><img src="./assets/club-pines.jpg" alt="" loading="lazy"><span aria-hidden="true">▶</span></button>
-        <img src="./assets/club-arches.jpg" alt="Two riders next to stone arches" loading="lazy">
-      </div>
-      <div class="club-column club-right">
-        <button class="club-cover" data-open="club-preview" aria-label="Open Fence ride preview" type="button"><img src="./assets/club-fence.jpg" alt="" loading="lazy"><span aria-hidden="true">▶</span></button>
-        <img src="./assets/club-cargo.jpg" alt="A cargo e-bike ride in a park" loading="lazy">
-        <img src="./assets/club-urban.jpg" alt="Scooter on an urban cycling path" loading="lazy">
+      <div class="club-scroll track" tabindex="0" aria-label="Photos and videos from HITWAY riders">
+        <div class="club-grid">
+          <div class="club-column club-left">
+            <img src="./assets/club-city.jpg" alt="HITWAY city ride" loading="lazy">
+            <img src="./assets/club-garden.jpg" alt="Rider with a scooter on a garden path" loading="lazy">
+          </div>
+          <div class="club-column club-middle">
+            <img src="./assets/club-alpine.jpg" alt="Riding beside an alpine lake" loading="lazy">
+            <h2 id="club-heading">HITWAY<br>Riders Club</h2>
+            <figure class="club-video">
+              <video muted loop playsinline preload="none" poster="./assets/club-video-1-poster.jpg" aria-label="Rider video placeholder"><source src="./assets/club-video-1.mp4" type="video/mp4"></video>
+              <button type="button" class="video-toggle" aria-label="Play video" aria-pressed="false"></button>
+            </figure>
+            <img src="./assets/club-arches.jpg" alt="Two riders next to stone arches" loading="lazy">
+          </div>
+          <div class="club-column club-right">
+            <figure class="club-video">
+              <video muted loop playsinline preload="none" poster="./assets/club-video-2-poster.jpg" aria-label="Rider video placeholder"><source src="./assets/club-video-2.mp4" type="video/mp4"></video>
+              <button type="button" class="video-toggle" aria-label="Play video" aria-pressed="false"></button>
+            </figure>
+            <img src="./assets/club-cargo.jpg" alt="A cargo e-bike ride in a park" loading="lazy">
+            <img src="./assets/club-urban.jpg" alt="Scooter on an urban cycling path" loading="lazy">
+          </div>
+        </div>
       </div>
     </section>
   </main>
@@ -193,7 +208,5 @@
 </div>
 <dialog id="site-menu" aria-labelledby="menu-heading"><form method="dialog"><button class="icon-button close" aria-label="Close menu">×</button></form><h2 id="menu-heading">HITWAY</h2><nav><a href="#rides">Pick your ride</a><a href="#models">Featured models</a><a href="#reviews">Reviews</a><a href="#lab">HITWAY Lab</a><a href="#app">The HITWAY App</a></nav></dialog>
 <dialog id="quiz-preview" aria-labelledby="quiz-preview-heading"><form method="dialog"><button class="icon-button close" aria-label="Close">×</button></form><h2 id="quiz-preview-heading">Find your ride</h2><p>The quiz is planned for a separate page.</p><a class="text-link" href="https://hitway.eu/collections/electric-bikes">Open the HITWAY E-Bike Finder →</a></dialog>
-<dialog id="app-preview" aria-labelledby="app-preview-heading"><form method="dialog"><button class="icon-button close" aria-label="Close">×</button></form><h2 id="app-preview-heading">The HITWAY App</h2><p>The standalone app page is pending. Visit HITWAY EU for the current app information.</p><a class="text-link" href="https://hitway.eu/">Visit HITWAY EU →</a></dialog>
-<dialog id="club-preview" aria-labelledby="club-preview-heading"><form method="dialog"><button class="icon-button close" aria-label="Close">×</button></form><h2 id="club-preview-heading">HITWAY Riders Club</h2><img alt="" width="320" height="208"><p>Video footage is pending.</p></dialog>
-</body>
+<dialog id="app-preview" aria-labelledby="app-preview-heading"><form method="dialog"><button class="icon-button close" aria-label="Close">×</button></form><h2 id="app-preview-heading">The HITWAY App</h2><p>The standalone app page is pending. Visit HITWAY EU for the current app information.</p><a class="text-link" href="https://hitway.eu/">Visit HITWAY EU →</a></dialog></body>
 </html>

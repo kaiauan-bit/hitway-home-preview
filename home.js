@@ -13,6 +13,104 @@ heroTrack.addEventListener('scroll', () => {
   dots.forEach((dot, index) => dot.setAttribute('aria-current', String(index === active)));
 }, {passive: true});
 
+// Hero autoplay: 6 s per slide, one full cycle, then stop on slide 1.
+const hero = document.querySelector('.hero');
+const pauseButton = document.querySelector('.hero-pause');
+const SLIDE_MS = 6000;
+let slide = 0;
+let shown = 1;
+let timer = null;
+let remaining = SLIDE_MS;
+let startedAt = 0;
+let paused = false;
+let holding = false;
+let stopped = false;
+let running = false;
+let autoScrolling = false;
+
+const markDots = () => {
+  dots.forEach((dot, i) => {
+    dot.classList.remove('is-active', 'is-done');
+    if (i < slide) dot.classList.add('is-done');
+  });
+  const active = dots[slide];
+  void active.offsetWidth; // restart the fill animation
+  active.classList.add('is-active');
+};
+const stopAutoplay = () => {
+  if (stopped) return;
+  stopped = true;
+  running = false;
+  clearTimeout(timer);
+  hero.classList.add('is-static');
+  hero.classList.remove('is-paused');
+  dots.forEach(dot => dot.classList.remove('is-active', 'is-done'));
+};
+const schedule = ms => {
+  clearTimeout(timer);
+  startedAt = performance.now();
+  remaining = ms;
+  running = true;
+  timer = setTimeout(advance, ms);
+};
+const goTo = index => {
+  slide = index;
+  autoScrolling = true;
+  setTimeout(() => { autoScrolling = false; }, 900);
+  heroTrack.scrollTo({left: index * heroTrack.clientWidth, behavior: scrollBehavior()});
+  markDots();
+};
+function advance() {
+  if (shown >= dots.length) { goTo(0); stopAutoplay(); return; }
+  shown += 1;
+  goTo((slide + 1) % dots.length);
+  schedule(SLIDE_MS);
+}
+const freeze = () => {
+  if (stopped || !running) return;
+  running = false;
+  clearTimeout(timer);
+  remaining = Math.max(0, remaining - (performance.now() - startedAt));
+  hero.classList.add('is-paused');
+};
+const resume = () => {
+  if (stopped || running || paused || holding || document.hidden) return;
+  hero.classList.remove('is-paused');
+  schedule(remaining);
+};
+
+if (reduceMotion.matches) {
+  stopAutoplay();
+} else {
+  markDots();
+  schedule(SLIDE_MS);
+  pauseButton.addEventListener('click', () => {
+    if (paused) {
+      paused = false;
+      pauseButton.setAttribute('aria-pressed', 'false');
+      pauseButton.setAttribute('aria-label', 'Pause slideshow');
+      resume();
+    } else {
+      freeze();
+      paused = true;
+      pauseButton.setAttribute('aria-pressed', 'true');
+      pauseButton.setAttribute('aria-label', 'Play slideshow');
+    }
+  });
+  const release = () => { if (holding) { holding = false; resume(); } };
+  heroTrack.addEventListener('pointerdown', () => { holding = true; freeze(); });
+  window.addEventListener('pointerup', release);
+  window.addEventListener('pointercancel', release);
+  // A manual swipe or dot tap hands control to the user: stop autoplay.
+  heroTrack.addEventListener('scroll', () => {
+    if (autoScrolling || stopped) return;
+    const active = Math.round(heroTrack.scrollLeft / heroTrack.clientWidth);
+    if (active !== slide) stopAutoplay();
+  }, {passive: true});
+  dots.forEach(dot => dot.addEventListener('click', stopAutoplay));
+  document.addEventListener('visibilitychange', () => document.hidden ? freeze() : resume());
+}
+
 const rideTrack = document.querySelector('.ride-track');
 const [previousRide, nextRide] = document.querySelectorAll('.arrows button');
 const moveRide = direction => {
@@ -103,13 +201,47 @@ if (!reduceMotion.matches && 'IntersectionObserver' in window) {
   observer.observe(count.closest('.rider-count'));
 }
 
+// Riders Club: start centred so both side columns peek in from the edges.
+const clubScroll = document.querySelector('.club-scroll');
+const centreClub = () => { clubScroll.scrollLeft = (clubScroll.scrollWidth - clubScroll.clientWidth) / 2; };
+centreClub();
+window.addEventListener('resize', centreClub);
+
+// Riders Club videos: muted loops that play only while on screen.
+const saveData = navigator.connection && navigator.connection.saveData;
+const autoPlayVideos = !reduceMotion.matches && !saveData;
+document.querySelectorAll('.club-video').forEach(figure => {
+  const video = figure.querySelector('video');
+  const toggle = figure.querySelector('.video-toggle');
+  let userPaused = false;
+  const sync = () => {
+    const playing = !video.paused;
+    toggle.setAttribute('aria-pressed', String(playing));
+    toggle.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
+  };
+  video.addEventListener('play', sync);
+  video.addEventListener('pause', sync);
+  toggle.addEventListener('click', () => {
+    if (video.paused) { userPaused = false; video.play(); }
+    else { userPaused = true; video.pause(); }
+  });
+  if (autoPlayVideos && 'IntersectionObserver' in window) {
+    new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && !userPaused) {
+          video.preload = 'auto';
+          video.play().catch(() => {});
+        } else if (!entry.isIntersecting) {
+          video.pause();
+        }
+      });
+    }, {threshold: 0.5}).observe(figure);
+  }
+});
+
 document.querySelectorAll('[data-open]').forEach(trigger => {
   trigger.addEventListener('click', () => {
-    const dialog = document.getElementById(trigger.dataset.open);
-    if (dialog.id === 'club-preview') {
-      dialog.querySelector('img').src = trigger.querySelector('img').src;
-    }
-    dialog.showModal();
+    document.getElementById(trigger.dataset.open).showModal();
   });
 });
 document.querySelectorAll('#site-menu nav a').forEach(link => {
