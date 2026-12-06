@@ -167,3 +167,5 @@ dialog img { width: 100%; height: auto; max-height: 290px; object-fit: cover; bo
 .socials svg { width: 21px; height: 21px; }
 .locale { display: flex; align-items: center; gap: 8px; }
 .locale svg { width: 18px; height: 18px; }
+
+.hero-portrait > img { object-position: center top; }
