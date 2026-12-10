@@ -4,6 +4,7 @@ Static HTML, CSS and JavaScript for the 390 px HITWAY EU redesign:
 
 - `index.html` — homepage
 - `e-bikes.html` — folding e-bike list (category tabs, performance filters, model cards)
+- `product-bk5sl.html` — BK5SL product page (same template; photo placeholders where BK5SL images are still to come)
 - `product-bk6s.html` — sold-out state (BK6S, Notify me sheet)
 - `product-bk6s-pro.html` — BK6S Pro product page (swipe gallery, sticky section tabs, pinned buy bar, cart sheet, BK6S comparison)
 

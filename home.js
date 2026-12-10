@@ -149,7 +149,7 @@ const models = [
   {
     slug: 'bk5sl', model: 'BK5SL', title: 'The easy everyday folder.', shade: '#f3f5f2',
     features: ['16″ wheels', 'Removable battery', 'Folds in seconds', '50–100 km'],
-    price: '€599,99', product: 'bk5sl-folding-electric-bike'
+    price: '€599,99', product: 'bk5sl-folding-electric-bike', local: './product-bk5sl.html'
   },
   {
     slug: 'bk15', model: 'BK15 4.0', title: 'Built for any road.', shade: '#f7f4ef',
