@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="description" content="Mobile design preview for a sold-out HITWAY product page.">
+  <title>HITWAY BK6S | Sold-out design preview</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./product.css">
+  <script src="./shared.js" defer></script>
+  <script src="./sold-out.js" defer></script>
+</head>
+<body class="pdp-page">
+<div class="site">
+  <header>
+    <div class="navigation pdp-nav">
+      <button class="icon-button" type="button" data-open="site-menu" aria-label="Open menu">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M4 7H20M4 12H20M4 17H20" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#111111"/>
+</svg>
+      </button>
+      <a class="wordmark" href="./" aria-label="HITWAY home">HITWAY</a>
+      <a class="icon-button" href="https://hitway.eu/search" aria-label="Search on HITWAY">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M17 11C17 14.3137 14.3137 17 11 17C7.68629 17 5 14.3137 5 11C5 7.68629 7.68629 5 11 5C14.3137 5 17 7.68629 17 11Z" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#111111"/>
+<path d="M16 16L20 20" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" stroke="#111111"/>
+</svg>
+      </a>
+      <a class="icon-button" href="https://hitway.eu/cart" aria-label="Cart on HITWAY">
+        <svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M6 7H18L17 20H7L6 7Z" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#111111"/>
+<path d="M9 7C9 6.20435 9.31607 5.44129 9.87868 4.87868C10.4413 4.31607 11.2044 4 12 4C12.7956 4 13.5587 4.31607 14.1213 4.87868C14.6839 5.44129 15 6.20435 15 7" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="#111111"/>
+</svg>
+      </a>
+    </div>
+  </header>
+  <main class="sold-out">
+    <div class="sold-out-photo"><img src="./assets/list/bk6s.jpg" alt="HITWAY BK6S folding e-bike" width="390" height="300"><span class="tag sold">Sold out</span></div>
+    <h1>BK6S · Sold out</h1>
+    <p>Select Notify me for a restock update.</p>
+    <p class="sold-out-alt">Need a bike sooner? <a href="./product-bk6s-pro.html">See the BK6S Pro</a> or <a href="./e-bikes.html">all folding models</a>.</p>
+  </main>
+</div>
+
+<div class="buy-bar is-sold-out" role="region" aria-label="Purchase">
+  <p><strong>€749,99</strong><span>Sold out · restock date to be confirmed</span></p>
+  <button class="notify" type="button" data-open="notify-sheet">Notify me</button>
+</div>
+
+<dialog id="notify-sheet" class="sheet" aria-labelledby="notify-heading">
+  <span class="handle" aria-hidden="true"></span>
+  <h2 id="notify-heading">Get a restock update</h2>
+  <p class="notify-copy">We’ll email you once when the BK6S is back in stock.</p>
+  <form id="notify-form" class="notify-form">
+    <input type="email" aria-label="Email address" placeholder="Email address" required autocomplete="email">
+    <button class="submit" type="submit">Notify me</button>
+  </form>
+  <p id="notify-status" role="status"></p>
+  <form method="dialog"><button class="secondary wide">Close</button></form>
+</dialog>
+<dialog id="site-menu" aria-labelledby="menu-heading"><form method="dialog"><button class="icon-button close" aria-label="Close menu">×</button></form><h2 id="menu-heading">HITWAY</h2><nav><a href="./">Home</a><a href="./e-bikes.html">All e-bikes</a><a href="./product-bk6s-pro.html">BK6S Pro</a></nav></dialog>
+</body>
+</html>

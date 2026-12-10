@@ -227,3 +227,26 @@ details:not([open]) summary::after { background: no-repeat center / 12px 2px lin
 }
 .sheet h2 img { width: 24px; height: 24px; max-height: none; margin: 0; border-radius: 0; }
 .sheet .close, .sheet form { display: block; }
+
+/* Sold-out state (Figma 06 · Sold-out BuyBar) */
+.sold-out { padding-bottom: 32px; }
+.sold-out-photo { position: relative; height: 300px; background: #e2e2e2; }
+.sold-out-photo img { width: 100%; height: 100%; object-fit: contain; }
+.sold-out-photo .tag { position: absolute; left: 20px; top: 16px; height: 24px; display: flex; align-items: center; padding: 0 8px; border-radius: 4px; background: white; border: 1px solid var(--line-strong); color: var(--ink-2); font-size: 12px; font-weight: 600; letter-spacing: .72px; text-transform: uppercase; }
+.sold-out h1 { margin: 20px var(--gutter) 11px; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.28px; }
+.sold-out > p { margin-inline: var(--gutter); color: var(--ink-2); line-height: 20px; }
+.sold-out-alt { margin-top: 16px; }
+.sold-out-alt a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.buy-bar.is-sold-out strong { font-size: 20px; }
+.buy-bar.is-sold-out span { width: 158px; white-space: normal; letter-spacing: 0; }
+.notify { width: 176px; height: 48px; flex-shrink: 0; border: 1.5px solid white; border-radius: 8px; background: transparent; color: white; font-size: 16px; font-weight: 700; }
+.notify:hover { background: white; color: var(--ink); }
+.notify-copy { margin: -6px 0 16px; color: var(--ink-2); }
+.notify-form { display: grid; gap: 10px; }
+.notify-form input { height: 48px; border: 1px solid var(--line); border-radius: 4px; padding: 0 12px; }
+#notify-status:not(:empty) { margin: 10px 0; font-size: 12px; color: var(--ink-2); }
+.sheet form[method=dialog] .secondary { margin-top: 10px; }
+.notify-form input { width: 100%; }
+.notify-form .submit { height: 48px; border: 0; border-radius: 8px; background: var(--ink); color: white; font-size: 16px; font-weight: 700; }
+.notify-form .submit:hover { background: #333; }
+body:has(.sold-out) .site { min-height: 100vh; }
