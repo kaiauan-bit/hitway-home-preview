@@ -1,6 +1,12 @@
-# HITWAY homepage mobile preview
+# HITWAY mobile preview
 
-Static HTML, CSS and JavaScript for the 390 px HITWAY EU homepage design. The source has no build steps. With GitHub Pages, publish from the `main` branch and `/(root)` directory.
+Static HTML, CSS and JavaScript for the 390 px HITWAY EU redesign:
+
+- `index.html` — homepage
+- `e-bikes.html` — folding e-bike list (category tabs, performance filters, model cards)
+- `product-bk6s-pro.html` — BK6S Pro product page (swipe gallery, sticky section tabs, pinned buy bar, cart sheet, BK6S comparison)
+
+`shared.js` holds the rider counter, Riders Club videos, dialogs and newsletter used on more than one page. The source has no build steps. With GitHub Pages, publish from the `main` branch and `/(root)` directory.
 
 The slides, category carousel, model tabs, reviews and riders counter work in the browser. Preview versions of the standalone quiz, app destination and video slots explain their current status. The newsletter does not collect addresses. Store links go to HITWAY EU.
 

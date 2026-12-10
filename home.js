@@ -159,7 +159,7 @@ const models = [
   {
     slug: 'bk6s', model: 'BK6S Pro', title: 'Fat-tyre power that folds.', shade: '#f0f3f5',
     features: ['20×4.0″ fat tyres', '80 Nm', 'Hydraulic brakes', '70–140 km'],
-    price: '€1.199,99', product: 'bk6s-pro-folding-electric-bike'
+    price: '€1.199,99', product: 'bk6s-pro-folding-electric-bike', local: './product-bk6s-pro.html'
   }
 ];
 const modelSection = document.querySelector('.models');
@@ -184,7 +184,7 @@ const selectModel = index => {
   image.alt = 'HITWAY ' + model.model + ' e-bike';
   panel.querySelector('.price').textContent = model.price;
   const link = panel.querySelector('.model-cta');
-  link.href = 'https://hitway.eu/products/' + model.product;
+  link.href = model.local || 'https://hitway.eu/products/' + model.product;
   link.textContent = 'Shop ' + model.model;
 };
 modelTabs.forEach((tab, index) => {
@@ -197,74 +197,4 @@ modelTabs.forEach((tab, index) => {
     selectModel(next);
     modelTabs[next].focus();
   });
-});
-
-const count = document.querySelector('.number');
-if (!reduceMotion.matches && 'IntersectionObserver' in window) {
-  const total = 300000;
-  const format = new Intl.NumberFormat('en-GB');
-  count.textContent = '0';
-  const observer = new IntersectionObserver(entries => {
-    if (!entries.some(entry => entry.isIntersecting)) return;
-    observer.disconnect();
-    const start = performance.now();
-    const animate = time => {
-      const progress = reduceMotion.matches ? 1 : Math.min(1, (time - start) / 1500);
-      count.textContent = format.format(Math.floor(progress * total)) + (progress === 1 ? '+' : '');
-      if (progress < 1) requestAnimationFrame(animate);
-    };
-    requestAnimationFrame(animate);
-  }, {threshold: 0.45});
-  observer.observe(count.closest('.rider-count'));
-}
-
-// Riders Club: start centred so both side columns peek in from the edges.
-const clubScroll = document.querySelector('.club-scroll');
-const centreClub = () => { clubScroll.scrollLeft = (clubScroll.scrollWidth - clubScroll.clientWidth) / 2; };
-centreClub();
-window.addEventListener('resize', centreClub);
-
-// Riders Club videos: muted loops that play only while on screen.
-const saveData = navigator.connection && navigator.connection.saveData;
-const autoPlayVideos = !reduceMotion.matches && !saveData;
-document.querySelectorAll('.club-video').forEach(figure => {
-  const video = figure.querySelector('video');
-  const toggle = figure.querySelector('.video-toggle');
-  let userPaused = false;
-  const sync = () => {
-    const playing = !video.paused;
-    toggle.setAttribute('aria-pressed', String(playing));
-    toggle.setAttribute('aria-label', playing ? 'Pause video' : 'Play video');
-  };
-  video.addEventListener('play', sync);
-  video.addEventListener('pause', sync);
-  toggle.addEventListener('click', () => {
-    if (video.paused) { userPaused = false; video.play(); }
-    else { userPaused = true; video.pause(); }
-  });
-  if (autoPlayVideos && 'IntersectionObserver' in window) {
-    new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting && !userPaused) {
-          video.preload = 'auto';
-          video.play().catch(() => {});
-        } else if (!entry.isIntersecting) {
-          video.pause();
-        }
-      });
-    }, {threshold: 0.5}).observe(figure);
-  }
-});
-
-document.querySelectorAll('[data-open]').forEach(trigger => {
-  trigger.addEventListener('click', () => {
-    document.getElementById(trigger.dataset.open).showModal();
-  });
-});
-document.querySelectorAll('#site-menu nav a').forEach(link => {
-  link.addEventListener('click', () => link.closest('dialog').close());
-});
-document.querySelector('#newsletter').addEventListener('submit', event => {
-  event.preventDefault();
-  document.querySelector('#newsletter-status').textContent = 'Newsletter sign-up is disabled in this preview.';
 });
