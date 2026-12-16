@@ -181,10 +181,17 @@ function startFeature(feature, manual = false) {
   video.defaultMuted = true;
   video.playsInline = true;
   video.loop = true;
+  video.autoplay = true;
   if (!video.hasAttribute('src')) video.src = asset(feature.dataset.video);
   video.play().catch(() => {
     if (visibleFeatures.has(feature) || manual) play.hidden = false;
   });
+}
+
+function pauseFeature(feature) {
+  const video = feature.querySelector('video');
+  video.autoplay = false;
+  video.pause();
 }
 
 features.forEach(feature => {
@@ -210,7 +217,7 @@ if ('IntersectionObserver' in window) {
         if (!document.hidden) startFeature(feature);
       } else {
         visibleFeatures.delete(feature);
-        feature.querySelector('video').pause();
+        pauseFeature(feature);
       }
     });
   }, {threshold: [0, 0.35]});
@@ -220,13 +227,13 @@ if ('IntersectionObserver' in window) {
 }
 document.addEventListener('visibilitychange', () => {
   visibleFeatures.forEach(feature => {
-    if (document.hidden) feature.querySelector('video').pause();
+    if (document.hidden) pauseFeature(feature);
     else startFeature(feature);
   });
 });
 reducedMotion.addEventListener('change', () => {
   visibleFeatures.forEach(feature => {
-    if (reducedMotion.matches && feature.dataset.manual !== 'true') feature.querySelector('video').pause();
+    if (reducedMotion.matches && feature.dataset.manual !== 'true') pauseFeature(feature);
     startFeature(feature);
   });
 });
