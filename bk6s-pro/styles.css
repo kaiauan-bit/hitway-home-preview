@@ -21,6 +21,7 @@ button:focus-visible,a:focus-visible,input:focus-visible,[tabindex]:focus-visibl
 .gallery-track{height:100%;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .gallery-track::-webkit-scrollbar{display:none}
 .gallery-track img{max-width:none;width:100%;height:100%;flex:0 0 100%;scroll-snap-align:start;object-fit:contain}
+.gallery-track .gallery-lifestyle{object-fit:cover;object-position:50% 12%}
 .gallery-controls{position:absolute;bottom:12px;right:14px;color:#fff;background:#111;border-radius:999px;display:flex;align-items:center}
 .gallery-controls .icon{width:32px;height:35px;font-size:23px}
 .gallery-controls .icon:disabled{opacity:.34;cursor:default}
@@ -68,7 +69,7 @@ section[id]{scroll-margin-top:62px}
 .feature-copy{position:absolute;z-index:3;left:var(--margin);right:var(--margin);bottom:18px}
 .feature-copy p{margin-top:7px;color:#f1f1f1}
 .motion-label{display:none;position:absolute;z-index:3;top:12px;right:12px;border-radius:999px;padding:3px 9px;background:#111c;font-size:10px;line-height:15px}
-.feature.playing .motion-label{display:block}
+.feature.playing .motion-label,.feature--fold .motion-label{display:block}
 .details,.app,.specs,.reviews,.compare,.policies{padding-block:25px 28px}
 .details figure img,.app img,.compare img{border-radius:8px;background:var(--backdrop);width:100%;object-fit:cover}
 .detail-hero{height:230px;margin-top:16px}

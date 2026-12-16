@@ -33,6 +33,7 @@ function updateGallery() {
     image.decoding = 'async';
     if (index === 0) image.fetchPriority = 'high';
     image.draggable = false;
+    if (key === 'outdoor') image.className = 'gallery-lifestyle';
     image.src = asset(file);
     return image;
   }));
