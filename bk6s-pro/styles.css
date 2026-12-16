@@ -76,7 +76,6 @@ section[id]{scroll-margin-top:62px}
 figcaption{margin-top:7px}
 .detail-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:14px}
 .detail-grid img{height:185px}
-.detail-motion-note{font-size:12px;line-height:16px;color:var(--muted);margin-top:10px}
 .app{padding-top:24px}
 .app p{margin-top:8px}
 .app img{margin-top:20px;aspect-ratio:5/4}
