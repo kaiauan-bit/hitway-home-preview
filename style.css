@@ -199,6 +199,7 @@ dialog img { width: 100%; height: auto; max-height: 290px; object-fit: cover; bo
 .hero-ny.is-night .hero-copy.is-top { color: white; }
 .hero-ny.is-night::after { display: none; }
 .hero-copy .gold { color: var(--festive-gold); }
-/* Opener: "2027" set larger on its own line (Figma: mobile 60/64, -1.2px) */
-.hero-copy .gold { display: block; font-size: 60px; line-height: 64px; letter-spacing: -1.2px; }
+/* Opener: "2027" set larger on its own line (Figma: mobile 60/58, -2.4px; "Happy New Year" -1px) */
+.hero-copy .gold { display: block; font-size: 60px; line-height: 58px; letter-spacing: -2.4px; }
+.hero-ny.is-night .hero-copy.is-top h1 { letter-spacing: -1px; }
 .hero-ny.is-night .hero-copy.is-top h1 { margin-bottom: 12px; }
