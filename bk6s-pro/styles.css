@@ -58,7 +58,7 @@ h1,h2{font-weight:600;font-size:var(--title-size);line-height:var(--title-line);
 .supporting{color:var(--muted);margin-top:8px}
 .rating{display:flex;align-items:center;gap:7px;font-size:var(--body-size);line-height:var(--body-line);margin-top:8px}
 .rating a,.muted{color:var(--muted)}
-.stars{font-size:15px;color:var(--yellow);letter-spacing:.035em;white-space:nowrap}
+.stars{display:inline-flex;gap:2px;color:var(--ink);white-space:nowrap}
 .price{font-weight:700;font-size:var(--title-size);line-height:var(--title-line);letter-spacing:-.035em;margin:13px 0 7px}
 .stock{margin-top:11px;background:#eaf2ee;border-radius:4px;display:flex;align-items:center;gap:8px;padding:8px 12px;font-size:var(--label-size);font-weight:600;line-height:var(--label-line)}
 .stock i,.swatch i,.colour-value i{display:inline-block;flex:none;width:8px;height:8px;border-radius:50%;background:#9cc8a9}
@@ -108,8 +108,8 @@ figcaption{margin-top:7px}
 #spec-list details,.policies details{margin-top:12px;border:1px solid #e6e6e3;border-radius:6px;padding:0 12px 4px;background:#fafaf9}
 summary{list-style:none;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-weight:600;cursor:pointer}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-size:17px;font-weight:400}
-details[open]>summary::after{content:"−"}
+summary::after{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.25%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 12h14%22 /%3E %3Cpath d=%22M12 5v14%22 /%3E%3C/svg%3E") center/16px no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.25%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 12h14%22 /%3E %3Cpath d=%22M12 5v14%22 /%3E%3C/svg%3E") center/16px no-repeat}
+details[open]>summary::after{-webkit-mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.25%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 12h14%22 /%3E%3C/svg%3E");mask-image:url("data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 24 24%22 fill=%22none%22 stroke=%22%23000%22 stroke-width=%222.25%22 stroke-linecap=%22round%22 stroke-linejoin=%22round%22%3E%3Cpath d=%22M5 12h14%22 /%3E%3C/svg%3E")}
 #spec-list dl>div,.dark-list>div{display:flex;justify-content:space-between;align-items:center;gap:12px}
 #spec-list dl>div{font-size:var(--label-size);line-height:var(--label-line);min-height:28px;border-top:1px solid #ededeb}
 #spec-list dt,.policies details p{color:var(--muted)}
@@ -209,3 +209,9 @@ dialog p{margin-bottom:8px}
 
 .motion-play{position:absolute;z-index:4;top:12px;left:max(12px,env(safe-area-inset-left,0px));background:#fff;color:#111}
 .review-preview-note{color:var(--muted);font-size:var(--label-size);line-height:var(--label-line);margin:8px 0 0}
+
+/* Lucide icons (v1.94.0) — stroke 1.75 at >=20px, 1.5 at <=18px; stars are the only filled icon */
+.lucide { display: inline-block; flex-shrink: 0; vertical-align: -0.15em; }
+.i-after { margin-left: 6px; }
+.star-row { display: inline-flex; gap: 2px; vertical-align: -2px; }
+.i-score { vertical-align: -3px; }

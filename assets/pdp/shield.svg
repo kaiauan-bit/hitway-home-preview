@@ -1,5 +1,1 @@
-<svg preserveAspectRatio="none" overflow="visible" style="display: block;" width="16" height="16" viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
-<g id="shield">
-<path id="Vector" d="M6 8L7.33333 9.33333L10 6.66667M8 14.6667C8 14.6667 12.6667 12.3333 12.6667 8V3.33333L8 1.33333L3.33333 3.33333V8C3.33333 12.3333 8 14.6667 8 14.6667Z" stroke-width="1.13333" stroke-linecap="round" stroke-linejoin="round" stroke="#111111"/>
-</g>
-</svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#111111" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><!-- lucide shield-check v1.94.0 (ISC) --><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg>

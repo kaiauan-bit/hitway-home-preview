@@ -15,7 +15,7 @@ categoryButtons.forEach(button => {
     if (!folding) {
       categoryNote.replaceChildren(
         `The ${button.dataset.category} list is not part of this preview yet. `,
-        Object.assign(document.createElement('a'), {href: button.dataset.href, textContent: 'See it on HITWAY EU →'})
+        Object.assign(document.createElement('a'), {href: button.dataset.href, innerHTML: 'See it on HITWAY EU<svg class="lucide lucide-arrow-right i-after" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg>'})
       );
     }
   });

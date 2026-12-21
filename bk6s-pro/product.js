@@ -111,7 +111,7 @@ tabs.forEach((tab, index) => {
 document.querySelector('.fit-guide').addEventListener('click', () => activateTab(tabs[0]));
 
 byId('review-bars').innerHTML = [188,13,0,0,0].map((count, i) =>
-  '<div class="review-bar"><span>' + (5 - i) + ' ★</span><meter min="0" max="201" value="' + count + '" aria-label="' + count + ' reviews at ' + (5 - i) + ' stars"></meter><span>' + count + '</span></div>').join('');
+  '<div class="review-bar"><span>' + (5 - i) + ' <svg class="lucide lucide-star" aria-hidden="true" width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M11.525 2.295a.53.53 0 0 1 .95 0l2.31 4.679a2.12 2.12 0 0 0 1.595 1.16l5.166.756a.53.53 0 0 1 .294.904l-3.736 3.638a2.12 2.12 0 0 0-.611 1.878l.882 5.14a.53.53 0 0 1-.771.56l-4.618-2.428a2.12 2.12 0 0 0-1.973 0L6.396 21.01a.53.53 0 0 1-.77-.56l.881-5.139a2.12 2.12 0 0 0-.611-1.879L2.16 9.795a.53.53 0 0 1 .294-.906l5.165-.755a2.12 2.12 0 0 0 1.597-1.16z" /></svg></span><meter min="0" max="201" value="' + count + '" aria-label="' + count + ' reviews at ' + (5 - i) + ' stars"></meter><span>' + count + '</span></div>').join('');
 
 const models = [
   ['BK6S Pro','black-main.webp',null,[['Silver','silver'],['Black','black']],'€1.199,99','864 Wh','70–140 km','Speed','29 kg','165–190 cm'],
@@ -119,7 +119,7 @@ const models = [
   ['BK6S L1','l1.webp','https://hitway.eu/products/bk6s',[['Black','black'],['Silver','silver'],['Red','red'],['Steel blue','steel-blue']],'€899,99<span class="model-note">Sold out</span>','562 Wh','70–150 km','','29 kg','162–188 cm']
 ];
 const fields = ['Colours','Price','Battery','Range','Sensor','Weight','Rider height'];
-const heads = models.map(([name,file,url]) => '<th scope="col">' + name + '<img src="' + asset(file) + '" alt="' + name + '" loading="lazy">' + (url ? '<a href="' + url + '" aria-label="View ' + name + '" target="_blank" rel="noreferrer">View →</a>' : '') + '</th>').join('');
+const heads = models.map(([name,file,url]) => '<th scope="col">' + name + '<img src="' + asset(file) + '" alt="' + name + '" loading="lazy">' + (url ? '<a href="' + url + '" aria-label="View ' + name + '" target="_blank" rel="noreferrer">View<svg class="lucide lucide-arrow-right i-after" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14" /> <path d="m12 5 7 7-7 7" /></svg></a>' : '') + '</th>').join('');
 const rows = fields.map((field, i) => '<tr><th scope="row">' + field + '</th>' + models.map(model => {
   const value = i === 0 ? model[3].map(([name,shade]) => '<span class="colour-value"><i class="' + shade + '"></i>' + name + '</span>').join('') : model[3 + i];
   return '<td>' + value + '</td>';
