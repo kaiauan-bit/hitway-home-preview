@@ -189,3 +189,8 @@ dialog img { width: 100%; height: auto; max-height: 290px; object-fit: cover; bo
 .hero-copy.is-top p { font-size: 16px; line-height: 24px; text-wrap: balance; margin: 0 0 20px; }
 .hero-copy.is-top .pill { min-height: 48px; padding-inline: 24px; font-size: 14px; }
 @media (max-width: 350px) { .hero-track > article.hero-ny { height: auto; } .hero-copy.is-top h1, .hero-copy.is-top h2 { font-size: 32px; line-height: 36px; } }
+
+/* 2027 New Year campaign: champagne gold on the black bars (Figma variable festive-gold).
+   Gold is decoration only — never on buttons, prices or links. Remove this block after the campaign. */
+:root { --festive-gold: #C9A96E; }
+.announcement, .service { color: var(--festive-gold); }
