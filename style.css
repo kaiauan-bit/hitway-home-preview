@@ -199,7 +199,9 @@ dialog img { width: 100%; height: auto; max-height: 290px; object-fit: cover; bo
 .hero-ny.is-night .hero-copy.is-top { color: white; }
 .hero-ny.is-night::after { display: none; }
 .hero-copy .gold { color: var(--festive-gold); }
-/* Opener: "2027" set larger on its own line (Figma: mobile 60/58, -2.4px; "Happy New Year" -1px) */
-.hero-copy .gold { display: block; font-size: 60px; line-height: 58px; letter-spacing: -2.4px; }
-.hero-ny.is-night .hero-copy.is-top h1 { letter-spacing: -1px; }
-.hero-ny.is-night .hero-copy.is-top h1 { margin-bottom: 12px; }
+/* Dancing Script 600, self-hosted (SIL OFL) — opener headline only */
+@font-face { font-family: "Dancing Script"; font-style: normal; font-weight: 600; font-display: swap; src: url("./assets/fonts/dancing-script-latin-600-normal.woff2") format("woff2"); unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: "Dancing Script"; font-style: normal; font-weight: 600; font-display: swap; src: url("./assets/fonts/dancing-script-latin-ext-600-normal.woff2") format("woff2"); unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF; }
+/* Opener: handwritten headline (Figma: Dancing Script SemiBold, mobile 46/52 + "2027" 66/66, tracking 0) */
+.hero-ny.is-night .hero-copy.is-top h1 { font-family: "Dancing Script", "Inter", cursive; font-weight: 600; font-size: 46px; line-height: 52px; letter-spacing: 0; margin-bottom: 12px; }
+.hero-copy .gold { display: block; font-size: 66px; line-height: 66px; letter-spacing: 0; }
