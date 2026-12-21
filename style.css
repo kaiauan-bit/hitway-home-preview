@@ -194,3 +194,8 @@ dialog img { width: 100%; height: auto; max-height: 290px; object-fit: cover; bo
    Gold is decoration only — never on buttons, prices or links. Remove this block after the campaign. */
 :root { --festive-gold: #C9A96E; }
 .announcement, .service { color: var(--festive-gold); }
+
+/* New Year opener (slide 1): night background, white copy, "2027" in festive gold, white pill */
+.hero-ny.is-night .hero-copy.is-top { color: white; }
+.hero-ny.is-night::after { display: none; }
+.hero-copy .gold { color: var(--festive-gold); }

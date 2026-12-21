@@ -16,7 +16,7 @@ Preview imagery follows the supplied design, including its existing concept imag
 
 ## 2027 New Year hero
 
-The homepage hero runs the three New Year slides from Figma (Marketing › 2027 New Year · Hero Banner): A commuter (BKU1), B mountain (BK-O1), C kids (HT100). Copy is live text, not baked into the images: headline Inter Semi Bold 36/40 (−0.5px), subline 16/24, black pill button 48px. Each button says "Shop" + the site category and links to that collection (or the HT100 product page, since there is no kids category yet).
+The homepage hero opens with a festive slide (Happy New Year 2027: AI-generated old-town night background with real product cutouts of BK6S L1, BK-O1, HT500 and HT100), followed by the three New Year slides from Figma (Marketing › 2027 New Year · Hero Banner): A commuter (BKU1), B mountain (BK-O1), C kids (HT100). Copy is live text, not baked into the images: headline Inter Semi Bold 36/40 (−0.5px), subline 16/24, black pill button 48px. Each button says "Shop" + the site category and links to that collection (or the HT100 product page, since there is no kids category yet).
 
 ## Icons
 
