@@ -18,6 +18,8 @@ Preview imagery follows the supplied design, including its existing concept imag
 
 The homepage hero opens with a festive slide (Happy New Year 2027: AI-generated old-town night background with real product cutouts of BK6S L1, BK-O1, HT500 and HT100), followed by the three New Year slides from Figma (Marketing › 2027 New Year · Hero Banner): A commuter (BKU1), B mountain (BK-O1), C kids (HT100). Copy is live text, not baked into the images: headline Inter Semi Bold 36/40 (−0.5px), subline 16/24, black pill button 48px. Each button says "Shop" + the site category and links to that collection (or the HT100 product page, since there is no kids category yet).
 
+All four headlines run on two lines so the buttons sit at the same height. The opener is the exception on type size: "Happy New Year" 36/40 at −1px, and "2027" on its own line in festive gold (#C9A96E) at 60/58, −2.4px (desktop in Figma: 56/60 −1.5px and 96/90 −3.8px); headline to subline 12px.
+
 ## Icons
 
 All UI icons are Lucide v1.94.0 (ISC): stroke 1.75 at 20px and up, 1.5 at 18px and below, colour follows the text. Rating stars are the only filled icons. Social brand logos are not Lucide and stay as they are.
